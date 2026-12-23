@@ -1,0 +1,38 @@
+name: host-arena
+hosts:
+  - name: linux-host
+    base_box:
+      image: ubuntu-24.04-cloud
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+  - name: linux-host-2
+    base_box:
+      image: ubuntu-24.04-cloud
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+routers:
+  - name: router
+    base_box:
+      image: Enterprise-VLAN-Switch
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+networks:
+  - name: subnet-zone
+    cidr: 10.20.1.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: linux-host
+    network: subnet-zone
+    ip: 10.20.1.10
+  - host: linux-host-2
+    network: subnet-zone
+    ip: 10.20.1.11
+router_mappings:
+  - router: router
+    network: subnet-zone
+    ip: 10.20.1.1
+groups: []
